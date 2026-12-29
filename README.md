@@ -53,13 +53,17 @@ deployment (GitHub Pages / Vercel), and gotchas.
 ## Updating the OpenStax source
 
 The textbook content is tracked as the `source/` submodule pointing at the
-`QuadriviumPress/osbooks-university-physics-bundle` fork of OpenStax. To pull new
-upstream errata:
+`QuadriviumPress/osbooks-university-physics-bundle` fork of OpenStax.
+[Dependabot](.github/dependabot.yml) checks the fork weekly and opens a pull
+request when the source pin falls behind. Review the errata and CI results
+before merging. Updates to the fork itself are still a separate step.
+
+To apply errata manually after syncing the fork:
 
 ```bash
-# 1. (in the fork) sync it with openstax upstream, push to QuadriviumPress/...
-# 2. (here) bump the submodule pointer to the fork's latest commit:
-cd source && git fetch origin && git checkout openstax/main && cd ..
+git -C source fetch origin main
+git -C source switch --detach origin/main
+git diff --submodule
 git add source
 git commit -m "bump openstax source: <errata>"
 ```
