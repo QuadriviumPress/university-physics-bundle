@@ -13,17 +13,17 @@ import MiniSearch from 'minisearch';
 const DOCS = [
   {
     id: 1,
-    title: '1.3 Unit Conversion',
-    content: 'Converting nonmetric units to metric requires a conversion factor.',
-    url: '/university-physics-bundle/university-physics-volume-1/1-3-unit-conversion/',
-    preview: 'Converting nonmetric units…',
+    title: '1.1 The Science of Astronomy',
+    content: 'Astronomy is defined as the study of the objects that lie beyond our planet Earth.',
+    url: '/book/volume-1/1-1-the-science-of-astronomy/',
+    preview: 'Astronomy is defined as the study…',
   },
   {
     id: 2,
     title: 'Preface',
-    content: 'Welcome to University Physics, an OpenStax resource.',
-    url: '/university-physics-bundle/university-physics-volume-1/preface/',
-    preview: 'Welcome to University Physics…',
+    content: 'Welcome to Astronomy 2e, an OpenStax resource.',
+    url: '/book/volume-1/preface/',
+    preview: 'Welcome to Astronomy 2e…',
   },
 ];
 
@@ -63,13 +63,13 @@ test('every document is recoverable from storedFields alone', () => {
 
 test('results round-trip through loadJS with title/url/preview attached', () => {
   const miniSearch = loadIndex(buildIndex());
-  const results = miniSearch.search('conversion', { boost: { title: 2 }, fuzzy: 0.2, prefix: true });
+  const results = miniSearch.search('astronomy', { boost: { title: 2 }, fuzzy: 0.2, prefix: true });
 
   assert.ok(results.length > 0, 'expected at least one hit');
   const [top] = results;
-  assert.equal(top.title, '1.3 Unit Conversion');
-  assert.equal(top.url, '/university-physics-bundle/university-physics-volume-1/1-3-unit-conversion/');
-  assert.match(top.preview, /Converting nonmetric units/);
+  assert.equal(top.title, '1.1 The Science of Astronomy');
+  assert.equal(top.url, '/book/volume-1/1-1-the-science-of-astronomy/');
+  assert.match(top.preview, /Astronomy is defined as the study/);
 });
 
 test('index URLs use the directory form the ToC links to', () => {

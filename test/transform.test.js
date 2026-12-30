@@ -71,7 +71,7 @@ function render(moduleId, volumeSlug = 'vol-1') {
     volumeSlug,
     anchors: model.anchors,
     moduleRefText: model.moduleRefText,
-    numberByNode: model.numberByNode,
+    numberByNode: model.numbersByOccurrence.get(`${volumeSlug}:${moduleId}`),
     pagesByModule: model.pagesByModule,
     warnings,
   });

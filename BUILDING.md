@@ -66,7 +66,7 @@ Requires Node ≥ 22.
   sets `canonicalUrl` on every occurrence after a module's first, and
   `_includes/head.njk` emits it as an absolute URL under `site.baseUrl`
   (`_data/site.js`).
-- `scripts/build-index.js` (postbuild) builds the MiniSearch index over
+- `eleventy-tools/search.js` (postbuild, managed by Bindery) builds the MiniSearch index over
   `_site/` (search runs client-side on the self-hosted copy of MiniSearch in
   `assets/js/vendor/`, populated by `npm run update:minisearch`). The payload
   is `{ index }` only — per-document title/url/preview ride along in the
